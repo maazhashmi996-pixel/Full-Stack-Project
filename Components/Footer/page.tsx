@@ -22,7 +22,7 @@ export default function Footer() {
 
                 {/* Column 1 - Logo & Urdu Text */}
                 <div>
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex items-center gap-3 mb-5">
                         <Image src="/logo.png" alt="logo" width={60} height={60} />
                         <div>
                             <h2 className="text-2xl font-bold">رائیڈ ٹو مکینک</h2>
