@@ -13,7 +13,7 @@ export default function Navbar() {
 
                 {/* Logo */}
                 <div className="flex items-center gap-2">
-                    <img src="/logo.png" alt="Logo" className="h-10" />
+                    <img src="Logo.png" alt="Logo" className="h-10" />
                     <span className="font-bold text-xl">Ride To Mechanic</span>
                 </div>
 
@@ -21,21 +21,13 @@ export default function Navbar() {
                 <ul className="hidden md:flex items-center gap-8 text-gray-700 font-medium">
                     <li><Link href="#home">Home</Link></li>
                     <li><Link href="#services">Services</Link></li>
-                    <li><Link href="/become-rider">Become Rider</Link></li>
+                    <li><Link href="/Register">Become Rider</Link></li>
                 </ul>
 
                 {/* Right Buttons */}
                 <div className="hidden md:flex items-center gap-4">
 
-                    {/* ✅ UPDATED: WhatsApp Register Link with Orange Hover */}
-                    <Link
-                        href="https://wa.me/923339844424"
-                        target="_blank"
-                        className="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-semibold
-                        hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300"
-                    >
-                        Register Your Store
-                    </Link>
+
 
                     <Link
                         href="#order"
@@ -64,17 +56,6 @@ export default function Navbar() {
                     </ul>
 
                     <div className="flex flex-col gap-3 mt-4">
-
-                        {/* ✅ UPDATED: Mobile Register Button Hover */}
-                        <Link
-                            href="https://wa.me/923339844424"
-                            target="_blank"
-                            className="px-4 py-2 border text-center border-blue-600 text-blue-600 rounded-lg font-semibold
-                            hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300"
-                        >
-                            Register Your Store
-                        </Link>
-
                         <Link
                             href="#order"
                             className="px-4 py-2 bg-orange-500 text-center text-white rounded-lg font-semibold"
