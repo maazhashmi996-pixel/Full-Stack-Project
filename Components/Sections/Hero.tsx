@@ -31,13 +31,6 @@ function Hero() {
                     Courier takes days. We take minutes.
                 </p>
 
-                <p className="text-xl md:text-2xl font-semibold mb-3 tracking-wide">
-                    Skytodrive.com پر آرڈر کریں
-                </p>
-
-                <p className="text-xl md:text-2xl font-semibold tracking-wide mb-8">
-                    آپ کے پاس Parcel میں 45 minutes
-                </p>
 
                 {/* Download App Button */}
                 <a

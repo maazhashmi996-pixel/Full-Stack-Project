@@ -70,13 +70,13 @@ export default function DeliverSection() {
     ];
 
     return (
-        <section className="py-20 bg-gradient-to-b from-gray-900 to-black text-white">
+        <section className="py-20 bg- from-white-900 to-white text-black">
 
             <div className="text-center mb-16">
                 <h2 className="text-4xl md:text-5xl font-extrabold drop-shadow-lg">
                     What We Can Deliver?
                 </h2>
-                <p className="text-gray-300 text-xl mt-2">ہم کیا پہنچا سکتے ہیں؟</p>
+                <p className="text-black-300 text-xl mt-2">ہم کیا پہنچا سکتے ہیں؟</p>
             </div>
 
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-6">
@@ -91,7 +91,7 @@ export default function DeliverSection() {
 
                         <h3 className="text-xl font-bold">{item.title}</h3>
                         <p className="text-orange-400 text-sm font-semibold">{item.urdu}</p>
-                        <p className="text-gray-300 text-sm mt-2">{item.desc}</p>
+                        <p className="text-black-300 text-sm mt-2">{item.desc}</p>
 
                         <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 bg-gradient-to-r from-orange-500/20 to-red-500/20 blur-xl transition duration-300 pointer-events-none"></div>
 
