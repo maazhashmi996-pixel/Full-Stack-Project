@@ -36,19 +36,18 @@ function Hero() {
             {images.map((img, index) => (
                 <div
                     key={index}
-                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out ${
-                        index === current ? "opacity-100 scale-100" : "opacity-0 scale-110"
-                    }`}
+                    className={`absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out ${index === current ? "opacity-100 scale-100" : "opacity-0 scale-110"
+                        }`}
                     style={{
                         backgroundImage: `url(${img})`,
                     }}
                 ></div>
             ))}
 
-            {/* STRONGER Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20 z-10"></div>
+            {/* ✅ Equal Radial Gradient Overlay */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.35),rgba(0,0,0,0.75))] z-10"></div>
 
-            {/* Arrows (show only on hover) */}
+            {/* Arrows */}
             <div className="absolute inset-0 flex justify-between items-center px-6 z-20 opacity-0 hover:opacity-100 transition-opacity duration-300">
                 <button
                     onClick={prevSlide}
@@ -79,13 +78,17 @@ function Hero() {
                     Courier takes days. We take minutes.
                 </p>
 
+                {/* ✅ Responsive gap + button */}
                 <a
                     href="/demo-app.pdf"
                     download
                     className="
+                        inline-block
+                        mt-8 md:mt-10 lg:mt-12
                         bg-orange-500 hover:bg-orange-600 
                         text-white font-bold 
-                        px-8 py-4 
+                        px-6 py-3 md:px-8 md:py-4
+                        text-base md:text-lg
                         rounded-full 
                         shadow-xl 
                         transition 
