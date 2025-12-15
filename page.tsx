@@ -3,7 +3,8 @@ import DeliverSection from "@/Components/Sections/Deliver";
 import HowItWorks from "@/Components/Sections/HowItWorks";
 import WhyChoose from "@/Components/Sections/WhyChoose";
 import OrderForm from "@/Components/Sections/OrderForm";
-import VisitorCounter from "@/Components/Sections/VisitorCounter";
+import VisitorCounter from "@/Components/Sections/DailyVisitorCounter";
+import DailyVisitorCounter from "@/Components/Sections/DailyVisitorCounter";
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
         <DeliverSection /> {/* readonly */}
         <HowItWorks />
         <WhyChoose />
-        <VisitorCounter />
+        <DailyVisitorCounter />
       </section>
       <section id="order"><OrderForm /></section>
     </>
