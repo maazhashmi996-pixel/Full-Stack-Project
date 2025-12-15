@@ -13,7 +13,7 @@ export default function RegistrationForm() {
         phone: "",
     });
 
-    const formRef = useRef(null);
+    const formRef = useRef<HTMLDivElement | null>(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -28,8 +28,8 @@ export default function RegistrationForm() {
         return () => observer.disconnect();
     }, []);
 
-    const handleChange = (e: any) => {
-        setFormData((prev: any) => ({
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData((prev) => ({
             ...prev,
             [e.target.name]: e.target.value,
         }));
@@ -38,6 +38,25 @@ export default function RegistrationForm() {
     const sendToWhatsApp = () => {
         const phone = "923339844424";
 
+        // ✅ SAVE DATA FOR DASHBOARD (UPDATED)
+        const riders = JSON.parse(localStorage.getItem("riders") || "[]");
+
+        const newRider = {
+            id: Date.now(),
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            dob: formData.dob,
+            address: formData.address,
+            phone: formData.phone,
+            status: "Pending",
+            createdAt: new Date().toLocaleString(),
+        };
+
+        riders.push(newRider);
+        localStorage.setItem("riders", JSON.stringify(riders));
+
+        // ✅ WHATSAPP MESSAGE
         const message = `
 *New Registration*
 -----------------------
@@ -52,14 +71,23 @@ export default function RegistrationForm() {
 
         const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         window.open(url, "_blank");
+
+        // ✅ RESET FORM
+        setFormData({
+            firstName: "",
+            lastName: "",
+            email: "",
+            dob: "",
+            address: "",
+            phone: "",
+        });
     };
 
     return (
         <section
             ref={formRef}
-            className={`min-h-screen flex items-center justify-center p-6 transition-all duration-700 ${
-                visible ? "opacity-100 scale-100" : "opacity-0 scale-95"
-            }`}
+            className={`min-h-screen flex items-center justify-center p-6 transition-all duration-700 ${visible ? "opacity-100 scale-100" : "opacity-0 scale-95"
+                }`}
         >
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
@@ -158,7 +186,7 @@ export default function RegistrationForm() {
                             rows={3}
                             className="w-full border rounded-lg px-4 py-3 mt-1 focus:ring focus:ring-blue-300"
                             placeholder="Enter your full address..."
-                        ></textarea>
+                        />
                     </div>
                 </form>
 

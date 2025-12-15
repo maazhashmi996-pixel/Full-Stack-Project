@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
 
-
+      <Navbar />
       <section id="home">
         <Hero />
       </section>
@@ -25,6 +25,7 @@ export default function Home() {
       <section id="order">
         <OrderForm />
       </section>
+      <Footer />
 
 
     </>
