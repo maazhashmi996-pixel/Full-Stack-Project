@@ -32,10 +32,9 @@ type Rider = {
   address?: string;
   dob?: string;
   cnic?: string;
-  photo?: string;   // ✅ ADD THIS
+  photo?: string;
   status: "Pending" | "Approved";
 };
-
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -51,7 +50,7 @@ export default function AdminDashboard() {
   const [search, setSearch] = useState("");
   const [editingRider, setEditingRider] = useState<Rider | null>(null);
   const [profilePic, setProfilePic] = useState<string | null>(null);
-
+  const [viewRider, setViewRider] = useState<Rider | null>(null);
 
   /* ================= AUTH + ANALYTICS ================= */
   useEffect(() => {
@@ -96,6 +95,7 @@ export default function AdminDashboard() {
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
+
   const approveRider = (id: number) => {
     const updated: Rider[] = riders.map((r) =>
       r.id === id ? { ...r, status: "Approved" as const } : r
@@ -110,6 +110,7 @@ export default function AdminDashboard() {
     localStorage.setItem("riders", JSON.stringify(updated));
     setRiders(updated);
   };
+
   const handleProfileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -172,7 +173,7 @@ export default function AdminDashboard() {
         </button>
       </aside>
 
-      {/* MAIN */}
+      {/* MAIN CONTENT */}
       <main className="flex-1 p-8 overflow-y-auto">
         {/* TOP PROFILE BAR */}
         <div className="bg-white p-4 rounded-xl shadow flex justify-end items-center mb-6">
@@ -210,7 +211,7 @@ export default function AdminDashboard() {
           </>
         )}
 
-        {/* USERS (FIXED – NOT MISSING) */}
+        {/* USERS */}
         {activeMenu === "users" && (
           <>
             <h1 className="text-3xl font-bold mb-6">Users Analytics</h1>
@@ -222,143 +223,151 @@ export default function AdminDashboard() {
           </>
         )}
 
-        {/* RIDERS – FULL DETAILS */}
+        {/* RIDERS */}
         {activeMenu === "riders" && (
-          <>
-            <div className="bg-white rounded-2xl shadow p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-bold">Approved Riders</h1>
-                <span className="text-sm text-gray-500">
-                  Total: {approved.length}
-                </span>
-              </div>
-
-              <input
-                placeholder="Search by name, phone, CNIC or ID"
-                className="mb-6 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-
-              <div className="overflow-x-auto w-full">
-                <table className="min-w-full border-separate border-spacing-y-3">
-                  <thead className="bg-gray-100">
-                    <tr className="text-left text-sm text-gray-500">
-                      <th className="px-4 py-2">ID</th>
-                      <th className="px-4 py-2">Photo</th>
-                      <th className="px-4 py-2">Name</th>
-                      <th className="px-4 py-2">Email</th>
-                      <th className="px-4 py-2">Phone</th>
-                      <th className="px-4 py-2">CNIC</th>
-                      <th className="px-4 py-2">DOB</th>
-                      <th className="px-4 py-2">Address</th>
-                      <th className="px-4 py-2">Actions</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {approved
-                      .filter((r) =>
-                        `${r.firstName} ${r.lastName} ${r.phone} ${r.cnic} ${r.id}`
-                          .toLowerCase()
-                          .includes(search.toLowerCase())
-                      )
-                      .map((r, index) => (
-                        <tr
-                          key={r.id}
-                          className="bg-white shadow-sm rounded-lg text-sm hover:shadow-md transition"
-                        >
-                          <td className="px-4 py-3 font-medium">
-                            {String(index + 1).padStart(2, "0")}
-                          </td>
-                          <td className="px-4 py-3">
-                            <img
-                              src={r.photo || "/default-avatar.png"}
-                              className="w-10 h-10 rounded-full object-cover border"
-                              alt="Rider"
-                            />
-                          </td>
-                          <td className="px-4 py-3 font-medium">
-                            {r.firstName} {r.lastName}
-                          </td>
-                          <td className="px-4 py-3">{r.email || "N/A"}</td>
-                          <td className="px-4 py-3">{r.phone || "N/A"}</td>
-                          <td className="px-4 py-3">{r.cnic || "N/A"}</td>
-                          <td className="px-4 py-3">{r.dob || "N/A"}</td>
-                          <td className="px-4 py-3">{r.address || "N/A"}</td>
-                          <td className="px-4 py-3">
-                            <div className="flex gap-2">
-                              <button
-                                onClick={() => setEditingRider(r)}
-                                className="px-3 py-1 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition"
-                              >
-                                Edit
-                              </button>
-                              <button
-                                onClick={() =>
-                                  confirm("Delete rider?") && deleteRider(r.id)
-                                }
-                                className="px-3 py-1 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
-                              >
-                                Delete
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
+          <div className="bg-white rounded-2xl shadow p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h1 className="text-2xl font-bold">Approved Riders</h1>
+              <span className="text-sm text-gray-500">Total: {approved.length}</span>
             </div>
-          </>
+
+            <input
+              placeholder="Search by name, phone, CNIC or ID"
+              className="mb-6 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <div className="overflow-x-auto w-full">
+              <table className="min-w-full border-separate border-spacing-y-3">
+                <thead className="bg-gray-100">
+                  <tr className="text-left text-sm text-gray-500">
+                    <th className="px-4 py-2">ID</th>
+                    <th className="px-4 py-2">Photo</th>
+                    <th className="px-4 py-2">Name</th>
+                    <th className="px-4 py-2">Email</th>
+                    <th className="px-4 py-2">Phone</th>
+                    <th className="px-4 py-2">CNIC</th>
+                    <th className="px-4 py-2">DOB</th>
+                    <th className="px-4 py-2">Address</th>
+                    <th className="px-4 py-2">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {approved
+                    .filter((r) =>
+                      `${r.firstName} ${r.lastName} ${r.phone} ${r.cnic} ${r.id}`
+                        .toLowerCase()
+                        .includes(search.toLowerCase())
+                    )
+                    .map((r, index) => (
+                      <tr
+                        key={r.id}
+                        className="bg-white shadow-sm rounded-lg text-sm hover:shadow-md transition"
+                      >
+                        <td className="px-4 py-3 font-medium">{String(index + 1).padStart(2, "0")}</td>
+                        <td className="px-4 py-3">
+                          <img
+                            src={r.photo || "/default-avatar.png"}
+                            className="w-10 h-10 rounded-full object-cover border"
+                            alt="Rider"
+                          />
+                        </td>
+                        <td className="px-4 py-3 font-medium">{r.firstName} {r.lastName}</td>
+                        <td className="px-4 py-3">{r.email || "N/A"}</td>
+                        <td className="px-4 py-3">{r.phone || "N/A"}</td>
+                        <td className="px-4 py-3">{r.cnic || "N/A"}</td>
+                        <td className="px-4 py-3">{r.dob || "N/A"}</td>
+                        <td className="px-4 py-3">
+                          <p className="max-w-[180px] truncate">{r.address || "N/A"}</p>
+                          {r.address && (
+                            <button
+                              onClick={() => setViewRider(r)}
+                              className="text-gray-500 text-lg leading-none"
+                              title="View full details"
+                            >
+                              ⋯
+                            </button>
+                          )}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex gap-2">
+                            <button
+                              onClick={() => setEditingRider(r)}
+                              className="px-3 py-1 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => confirm("Delete rider?") && deleteRider(r.id)}
+                              className="px-3 py-1 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
 
         {/* REQUESTS */}
+        {/* REQUESTS */}
         {activeMenu === "requests" && (
-          <>
-            <div className="bg-white rounded-2xl shadow p-6">
-              <h1 className="text-2xl font-bold mb-6">Pending Requests</h1>
+          <div className="bg-white rounded-2xl shadow p-6">
+            <h1 className="text-2xl font-bold mb-6">Pending Requests</h1>
 
-              <div className="grid gap-4">
-                {pending.map((r) => (
-                  <div
-                    key={r.id}
-                    className="border rounded-xl p-4 hover:shadow transition"
-                  >
-                    <div className="grid grid-cols-2 gap-2 text-sm">
-                      <p><b>Name:</b> {r.firstName} {r.lastName}</p>
-                      <p><b>Email:</b> {r.email}</p>
-                      <p><b>Phone:</b> {r.phone}</p>
-                      <p><b>CNIC:</b> {r.cnic}</p>
-                      <p><b>DOB:</b> {r.dob}</p>
-                      <p className="col-span-2"><b>Address:</b> {r.address}</p>
-                    </div>
+            <div className="grid gap-4">
+              {pending.map((r) => (
+                <div
+                  key={r.id}
+                  className="border rounded-xl p-4 hover:shadow transition flex flex-col md:flex-row items-start md:items-center gap-4"
+                >
+                  {/* Rider Photo */}
+                  <img
+                    src={r.photo || "/default-avatar.png"}
+                    alt="Rider"
+                    className="w-20 h-20 rounded-full object-cover border"
+                  />
 
-                    <div className="flex gap-3 mt-4">
-                      <button
-                        onClick={() => approveRider(r.id)}
-                        className="px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"
-                      >
-                        Approve
-                      </button>
-                      <button
-                        onClick={() =>
-                          confirm("Delete request?") && deleteRider(r.id)
-                        }
-                        className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
-                      >
-                        Delete
-                      </button>
-                    </div>
+                  {/* Rider Details */}
+                  <div className="flex-1 grid grid-cols-1 gap-1 text-sm">
+                    <p><b>Name:</b> {r.firstName} {r.lastName}</p>
+                    <p><b>Phone:</b> {r.phone}</p>
+                    <p><b>DOB:</b> {r.dob}</p>
+                    <p><b>Address:</b> {r.address}</p>
+                    <p><b>Email:</b> {r.email}</p>
+                    <p><b>CNIC:</b> {r.cnic}</p>
                   </div>
-                ))}
-              </div>
+
+                  {/* Actions */}
+                  <div className="flex gap-3 mt-2 md:mt-0">
+                    <button
+                      onClick={() => approveRider(r.id)}
+                      className="px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      onClick={() => confirm("Delete request?") && deleteRider(r.id)}
+                      className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
-          </>
+          </div>
         )}
 
       </main>
 
+      {/* EDIT RIDER MODAL */}
       {editingRider && (
         <EditRiderModal
           rider={editingRider}
@@ -373,11 +382,36 @@ export default function AdminDashboard() {
           }}
         />
       )}
+
+      {/* VIEW RIDER MODAL */}
+      {viewRider && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl w-full max-w-xl p-6 relative">
+            <button
+              onClick={() => setViewRider(null)}
+              className="absolute top-3 right-3 text-xl font-bold text-gray-500 hover:text-black"
+            >
+              ✕
+            </button>
+
+            <h2 className="text-2xl font-bold mb-4">Rider Full Information</h2>
+
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <p><b>Name:</b> {viewRider.firstName} {viewRider.lastName}</p>
+              <p><b>Email:</b> {viewRider.email}</p>
+              <p><b>Phone:</b> {viewRider.phone}</p>
+              <p><b>CNIC:</b> {viewRider.cnic}</p>
+              <p><b>DOB:</b> {viewRider.dob}</p>
+              <p className="col-span-2"><b>Address:</b> {viewRider.address}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
-/* COMPONENTS */
+/* ================= COMPONENTS ================= */
 
 const Stat = ({ title, value }: any) => (
   <motion.div className="bg-white p-6 rounded-xl shadow border-l-4 border-orange-500">
